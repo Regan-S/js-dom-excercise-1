@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magical Spell Generator</title>
+  <style>
+    :root {
+      --bg-void: #120e1c;
+      --bg-card: #1d172b;
+      --parchment: #f6efe2;
+      --parchment-border: #c9a96e;
+      --ink: #241914;
+      --muted-ink: #6e5b4f;
+      --accent-ember: #b84a27;
+      --accent-ember-hover: #99391b;
+      --accent-gold: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2.25rem 1.25rem;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--parchment);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(184, 74, 39, 0.16), transparent 45%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .grimoire {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: #fdf8ee;
+      text-align: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      padding: 0.75rem 1.15rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    #generateButton {
+      flex: 1;
+      background-color: var(--accent-ember);
+      color: #fffaf2;
+      border: 1px solid #e07a54;
+      box-shadow: 0 6px 18px rgba(184, 74, 39, 0.35);
+    }
+
+    #generateButton:hover:not(:disabled) {
+      background-color: var(--accent-ember-hover);
+    }
+
+    #generateButton:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #resetButton {
+      background-color: transparent;
+      color: var(--parchment);
+      border: 1px solid rgba(246, 239, 226, 0.32);
+    }
+
+    #resetButton:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      color: #fff6dc;
+      background-color: rgba(212, 175, 55, 0.08);
+    }
+
+    .pantry-label {
+      margin: 0 0 0.5rem;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+    }
+
+    #ingredientsList {
+      list-style: none;
+      margin: 0 0 1.6rem;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    #ingredientsList li {
+      position: relative;
+      padding: 0.6rem 0.85rem 0.6rem 2rem;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(246, 239, 226, 0.1);
+      border-radius: 7px;
+      font-size: 1rem;
+      color: #f3ecdf;
+    }
+
+    #ingredientsList li::before {
+      content: "✦";
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+    }
+
+    #spellArea {
+      min-height: 124px;
+      padding: 1.6rem 1.4rem;
+      border-radius: 10px;
+      border: 2px solid var(--parchment-border);
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 4px rgba(18, 14, 28, 0.08);
+      transition: background-color 0.3s ease, color 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <main class="grimoire">
+    <h1>Welcome to the Magical Spell Generator!</h1>
+
+    <div class="controls">
+      <button id="generateButton" type="button">Generate Spell</button>
+      <button id="resetButton" type="button">Reset</button>
+    </div>
+
+    <p class="pantry-label">Apothecary Ingredients</p>
+    <ul id="ingredientsList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+
+    <div id="spellArea">Your generated spell will appear here...</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
